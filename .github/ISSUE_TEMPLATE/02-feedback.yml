@@ -13,6 +13,7 @@ body:
     attributes:
       label: Area / Domaine
       description: Choose the closest match. / Choisissez le domaine le plus proche.
+      default: 14
       options:
         - "Rig module / Module de rig"
         - "Rig assembly & rebuild / Assemblage et reconstruction"

@@ -6,7 +6,6 @@ permissions:
   issues: write
 jobs:
   classify:
-    if: contains(github.event.issue.labels.*.name, 'bug') || contains(github.event.issue.labels.*.name, 'enhancement')
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

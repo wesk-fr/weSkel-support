@@ -1,0 +1,50 @@
+name: Suggest an improvement / Proposer une amélioration
+description: Tell us what would improve your workflow. / Décrivez ce qui faciliterait votre travail.
+labels: [enhancement, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or French. Tickets are public. For billing, keys or client material, use the private contact listed on the [wiki](https://weskel.pages.dev/en/confidentialite/). Keep keys, private download links and studio scenes out of this form.
+
+        Vous pouvez écrire en français ou en anglais. Les tickets sont publics. Pour une facture, une clé ou des données client, utilisez le contact privé indiqué sur le [wiki](https://weskel.pages.dev/fr/confidentialite/). Gardez les clés, liens de téléchargement privés et scènes studio hors du formulaire.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Domaine
+      description: Choose the closest match. / Choisissez le domaine le plus proche.
+      options:
+        - "Rig module / Module de rig"
+        - "Rig assembly & rebuild / Assemblage et reconstruction"
+        - "Controls & parent spaces / Contrôleurs et espaces"
+        - "Pushers & corrective poses / Pushers et poses correctives"
+        - "Skin & weights / Skin et poids"
+        - "Geometry / Géométrie"
+        - "Animation & FK/IK / Animation et FK/IK"
+        - "Rig delivery / Publication et livraison du rig"
+        - "Interface, docks & themes / Interface, docks et thèmes"
+        - "Other Maya tool / Autre outil Maya"
+        - "Python SDK / SDK Python"
+        - "Installation & updates / Installation et mises à jour"
+        - "Licensing & activation / Licences et activation"
+        - "Wiki & documentation / Wiki et documentation"
+        - "Other or unsure / Autre ou incertain"
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Module or tool name / Nom du module ou de l’outil
+      placeholder: "Clavicle, Pusher Monitor, Module Graph…"
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What are you trying to do? / Que cherchez-vous à faire ?
+      description: Describe the task and what slows you down today. / Décrivez votre tâche et ce qui vous ralentit aujourd’hui.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggested change / Amélioration envisagée
+      description: If you have an idea, share an example. / Si vous avez une idée, un exemple suffit.

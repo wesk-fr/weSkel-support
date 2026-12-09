@@ -1,0 +1,55 @@
+name: Label issue area
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  classify:
+    if: contains(github.event.issue.labels.*.name, 'bug') || contains(github.event.issue.labels.*.name, 'enhancement')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Apply the product area chosen in the form
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          
+          const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const areas = new Map([
+            ["Rig module / Module de rig", "module"],
+            ["Rig assembly & rebuild / Assemblage et reconstruction", "rig-lifecycle"],
+            ["Controls & parent spaces / Contrôleurs et espaces", "controllers"],
+            ["Pushers & corrective poses / Pushers et poses correctives", "pushers"],
+            ["Skin & weights / Skin et poids", "skinning"],
+            ["Geometry / Géométrie", "geometry"],
+            ["Animation & FK/IK / Animation et FK/IK", "animation"],
+            ["Rig delivery / Publication et livraison du rig", "publish"],
+            ["Interface, docks & themes / Interface, docks et thèmes", "ui"],
+            ["Other Maya tool / Autre outil Maya", "tool"],
+            ["Python SDK / SDK Python", "sdk"],
+            ["Installation & updates / Installation et mises à jour", "installation"],
+            ["Licensing & activation / Licences et activation", "licensing"],
+            ["Wiki & documentation / Wiki et documentation", "documentation"],
+          ]);
+          const body = (event.issue.body || '').replaceAll('\r\n', '\n');
+          const chosen = /^### Area \/ Domaine[ \t]*\n+[ \t]*([^\n]+)/m.exec(body)?.[1]?.trim();
+          const label = areas.get(chosen);
+          if (label) {
+            const endpoint = process.env.GITHUB_API_URL + '/repos/' + process.env.GITHUB_REPOSITORY
+              + '/issues/' + event.issue.number + '/labels';
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers: {
+                Accept: 'application/vnd.github+json',
+                Authorization: 'Bearer ' + process.env.GH_TOKEN,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ labels: [label] }),
+            });
+            if (!response.ok) throw new Error('GitHub label update returned HTTP ' + response.status);
+          }
+          JS

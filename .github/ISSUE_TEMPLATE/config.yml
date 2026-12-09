@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Known bugs / Bugs confirmés
+    url: https://github.com/wesk-fr/weSkel-support/issues?q=is%3Aissue%20is%3Aopen%20label%3Abug%20label%3Aconfirmed
+    about: See confirmed open bugs and available workarounds. / Consultez les bugs confirmés et leurs éventuels contournements.
+  - name: weSkel Wiki
+    url: https://weskel.pages.dev/
+    about: Browse the tool guides and the SDK. / Consultez les guides des outils et du SDK.

@@ -1,0 +1,58 @@
+name: Report a bug / Signaler un bug
+description: Something behaves unexpectedly in weSkel. / weSkel ne se comporte pas comme prévu.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or French. Tickets are public. For billing, keys or client material, use the private contact listed on the [wiki](https://weskel.pages.dev/en/confidentialite/). Keep keys, private download links and studio scenes out of this form.
+
+        Vous pouvez écrire en français ou en anglais. Les tickets sont publics. Pour une facture, une clé ou des données client, utilisez le contact privé indiqué sur le [wiki](https://weskel.pages.dev/fr/confidentialite/). Gardez les clés, liens de téléchargement privés et scènes studio hors du formulaire.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Domaine
+      description: Choose the closest match. / Choisissez le domaine le plus proche.
+      options:
+        - "Rig module / Module de rig"
+        - "Rig assembly & rebuild / Assemblage et reconstruction"
+        - "Controls & parent spaces / Contrôleurs et espaces"
+        - "Pushers & corrective poses / Pushers et poses correctives"
+        - "Skin & weights / Skin et poids"
+        - "Geometry / Géométrie"
+        - "Animation & FK/IK / Animation et FK/IK"
+        - "Rig delivery / Publication et livraison du rig"
+        - "Interface, docks & themes / Interface, docks et thèmes"
+        - "Other Maya tool / Autre outil Maya"
+        - "Python SDK / SDK Python"
+        - "Installation & updates / Installation et mises à jour"
+        - "Licensing & activation / Licences et activation"
+        - "Wiki & documentation / Wiki et documentation"
+        - "Other or unsure / Autre ou incertain"
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Module or tool name / Nom du module ou de l’outil
+      placeholder: "Clavicle, Pusher Monitor, Module Graph…"
+  - type: input
+    id: versions
+    attributes:
+      label: Maya and weSkel versions / Versions de Maya et de weSkel
+      placeholder: "Maya 2026.3, weSkel 1.0.0, Windows 11"
+      description: Enter what you know. / Indiquez les versions que vous connaissez.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / Étapes pour reproduire
+      description: If it happened only once, describe what you were doing. / Si le souci est arrivé une seule fois, décrivez ce que vous faisiez.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / Résultat attendu et résultat obtenu
+      description: A short error message or an anonymized screenshot can help. / Un court message d’erreur ou une capture anonymisée peut aider.
+    validations:
+      required: true
